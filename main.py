@@ -1,4 +1,7 @@
 from graphics import Window
 
-win = Window(800, 600)
-win.wait_for_close()
+def main() -> None:
+    win = Window(800, 600)
+    win.wait_for_close()
+
+main()
