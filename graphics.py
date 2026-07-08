@@ -26,7 +26,7 @@ class Window:
         self.__root.update_idletasks()
         self.__root.update()
 
-    def draw_line(self, line: Line, color: str):
+    def draw_line(self, line: Line, color: str = "black"):
         line.draw(self.__canvas, color)
     
     def wait_for_close(self) -> None:
