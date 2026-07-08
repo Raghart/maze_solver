@@ -1,5 +1,18 @@
 from tkinter import Tk, BOTH, Canvas
 
+class Point:
+    def __init__(self, x: float, y: float):
+        self.x = x
+        self.y = y
+
+class Line:
+    def __init__(self, p1 : Point, p2 : Point):
+        self.p1 = p1
+        self.p2 = p2
+
+    def draw(self, canvas: Canvas, color: str = "black"):
+        canvas.create_line(self.p1.x, self.p1.y, self.p2.x, self.p2.y, fill=color, width=2)
+
 class Window:
     def __init__(self, width: int, height: int) -> None:
         self.__root = Tk()
@@ -12,6 +25,9 @@ class Window:
     def redraw(self) -> None:
         self.__root.update_idletasks()
         self.__root.update()
+
+    def draw_line(self, line: Line, color: str):
+        line.draw(self.__canvas, color)
     
     def wait_for_close(self) -> None:
         self.__is_running = True
