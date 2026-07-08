@@ -29,3 +29,18 @@ class Cell:
 
         if self.has_bottom_wall:
             self.__win.draw_line(Line(Point(self.__x1, self.__y1), Point(self.__x2, self.__y2)))
+
+    def draw_move(self, to_cell: "Cell", undo: bool = False) -> None:
+        half_length = abs(self.__x2 - self.__x1) // 2
+        x_center = half_length + self.__x1
+        y_center = half_length + self.__y1
+
+        half_length2 = abs(to_cell.__x2 - to_cell.__x1) // 2
+        x_center2 = half_length2 + to_cell.__x1
+        y_center2 = half_length2 + to_cell.__y1
+
+        line_color = "red"
+        if undo:
+            line_color = "gray"
+        
+        self.__win.draw_line(Line(Point(x_center, y_center), Point(x_center2, y_center2)), line_color)
